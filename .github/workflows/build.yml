@@ -84,6 +84,16 @@ jobs:
 
           ./scripts/diffconfig.sh
 
+      - name: Restore build cache
+        uses: actions/cache@v5
+        with:
+          path: |
+            source/dl
+            source/.ccache
+          key: ax3600-25.12.2-${{ hashFiles('ax3600.config') }}
+          restore-keys: |
+            ax3600-25.12.2-
+
       - name: Download sources
         working-directory: source
         run: make download -j8
